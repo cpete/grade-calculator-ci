@@ -9,9 +9,6 @@ export const BEST_GRADE = 1.0;
 export const WORST_GRADE = 5.0;
 export const PASS_THRESHOLD = 4.0;
 
-// TODO: use for logging later
-const DEBUG_OUTPUT = false;
-
 export interface CourseResult {
   grade: number;
   credits: number;
