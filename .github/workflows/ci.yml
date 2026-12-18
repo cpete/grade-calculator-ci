@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+  workflow_dispatch:        # allows manual runs from the "Actions" tab
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greeting
+        run: echo "Hello CI! Commit ${{ github.sha }} by ${{ github.actor }}"
+
+      - name: Explore the environment
+        run: |
+          uname -a
+          node --version
+          npm --version
+          pwd
+          ls -la
