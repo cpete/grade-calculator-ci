@@ -56,3 +56,24 @@ describe("isPassed", () => {
     expect(isPassed(grade)).toBe(expected);
   });
 });
+
+describe("gradeLabel", () => {
+  it.each([
+    { grade: 1.0, expected: "very good" },
+    { grade: 1.5, expected: "very good" },
+    { grade: 1.6, expected: "good" },
+    { grade: 2.5, expected: "good" },
+    { grade: 2.6, expected: "satisfactory" },
+    { grade: 3.5, expected: "satisfactory" },
+    { grade: 3.6, expected: "sufficient" },
+    { grade: 4.0, expected: "sufficient" },
+    { grade: 4.3, expected: "insufficient" },
+    { grade: 5.0, expected: "insufficient" },
+  ])("grade $grade -> $expected", ({ grade, expected }) => {
+    expect(gradeLabel(grade)).toBe(expected);
+  });
+
+  it("throws for an invalid grade", () => {
+    expect(() => gradeLabel(6.0)).toThrow(RangeError);
+  });
+});
