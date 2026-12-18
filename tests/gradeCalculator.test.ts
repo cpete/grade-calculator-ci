@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isPassed, weightedAverage } from "../src/gradeCalculator";
+import { gradeLabel, isPassed, weightedAverage } from "../src/gradeCalculator";
 
 describe("weightedAverage", () => {
   it("returns the simple mean when all credits are equal", () => {
