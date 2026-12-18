@@ -52,3 +52,12 @@ export function isPassed(grade: number): boolean {
   validateGrade(grade);
   return grade <= PASS_THRESHOLD;
 }
+
+export function gradeLabel(grade: number): string {
+  validateGrade(grade);
+  if (grade <= 1.5) return "very good";
+  if (grade <= 2.5) return "good";
+  if (grade <= 3.5) return "satisfactory";
+  if (grade <= 4.0) return "sufficient";
+  return "insufficient";
+}
